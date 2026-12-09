@@ -7,9 +7,10 @@ Built with **LangGraph**, **LangChain**, **Llama 3.3 on Groq**, and **Pydantic**
 ![Demo run of the four test scenarios](docs/demo.gif)
 
 > 🔒 The source code is in a private repository. **It's available on request**, and a runnable
-> notebook demo can be shared via link. Contact me on LinkedIn or GitHub.
+> notebook demo is linked below. Contact me on LinkedIn or GitHub.
 >
-> ▶️ **Run it yourself:** _[Colab demo link]_
+> ▶️ **Run it yourself in the browser (no setup, no API key):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1qeX-F2zMbArrrAv9RVraEREANn4_LAdH)
+> Click the link, then **Runtime → Run all**.
 
 ---
 
