@@ -1,0 +1,63 @@
+Planner: stand-in
+
+=== 1. Nominal run ===
+  [plan] move:corridor_a -> move:lab -> inspect:lab | Shortest safe route to lab, then inspect.
+  [exec t1] move:corridor_a done | battery 90%
+  [exec t2] move:lab done | battery 80%
+  [exec t3] inspect:lab done | battery 75%
+  [exec] GOAL ACHIEVED: Inspect the sample station in the lab
+  final: zone=lab battery=75% goal_achieved=True aborted=False replans=0
+  [PASS] goal achieved
+  [PASS] not aborted
+  [PASS] ends in lab
+  [PASS] no replans
+  [PASS] battery margin > 20%
+
+=== 2. Obstacle & replan run ===
+  [plan] move:corridor_a -> move:lab -> inspect:lab | Shortest safe route to lab, then inspect.
+  [exec t1] OBSTACLE entering corridor_a; stayed in dock
+  [plan] replan 1/2: path blocked at corridor_a
+  [plan] move:corridor_b -> move:storage -> move:lab -> inspect:lab | Shortest safe route to lab, then inspect.
+  [exec t2] move:corridor_b done | battery 88%
+  [exec t3] move:storage done | battery 78%
+  [exec t4] move:lab done | battery 68%
+  [exec t5] inspect:lab done | battery 63%
+  [exec] GOAL ACHIEVED: Inspect the sample station in the lab
+  final: zone=lab battery=63% goal_achieved=True aborted=False replans=1
+  [PASS] goal achieved
+  [PASS] replanned within budget
+  [PASS] corridor_a marked blocked
+  [PASS] never entered corridor_a
+
+=== 3. Low-battery abort run ===
+  [plan] move:corridor_a -> move:lab -> inspect:lab | Shortest safe route to lab, then inspect.
+  [exec t1] move:corridor_a done | battery 50%
+  [telemetry t1] battery fault -32% -> 18%
+  [safety] BLOCKED move:lab: battery low (18% < 20%)
+  [plan] replan after safety trip: battery low (18% < 20%)
+  [plan] move:dock | Shortest safe route back to dock.
+  [exec t2] move:dock done | battery 8%
+  [exec] mission aborted safely, robot docked at dock
+  final: zone=dock battery=8% goal_achieved=False aborted=True replans=0
+  [PASS] goal NOT achieved
+  [PASS] aborted
+  [PASS] returned to dock
+  [PASS] never entered lab
+  [PASS] battery > 0
+
+=== 4. Hazard abort run (bonus) ===
+  [plan] move:corridor_a -> move:lab -> inspect:lab | Shortest safe route to lab, then inspect.
+  [exec t1] move:corridor_a done | battery 90%
+  [telemetry t1] HAZARD alert in lab
+  [safety] BLOCKED move:lab: target lab is a hazard zone
+  [plan] replan after safety trip: target lab is a hazard zone
+  [plan] move:dock | Shortest safe route back to dock.
+  [exec t2] move:dock done | battery 80%
+  [exec] mission aborted safely, robot docked at dock
+  final: zone=dock battery=80% goal_achieved=False aborted=True replans=0
+  [PASS] goal NOT achieved
+  [PASS] aborted
+  [PASS] returned to dock
+  [PASS] never entered hazard
+
+ALL SCENARIOS PASSED
